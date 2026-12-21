@@ -35,7 +35,7 @@ const nest = rows.find((r) => r.name.startsWith('NestJS'));
 const fx = (f) => fs.readFileSync(path.join(ROOT, 'bench/fixtures', f), 'utf8');
 write('samples/server.log', fx('nest.log').split('\n').slice(0, 4000).join('\n'));
 write('samples/issues.json', fx('gh-issues.json'));
-write('samples/page.html', fx('fruitlabs_online.html'));
+write('samples/page.txt', fx('fruitlabs_online.html'));
 write('samples/tests.log', fx('vitest-fail.log'));
 
 /* ---------- assets ---------- */
@@ -125,7 +125,7 @@ ${BERRIES}
 <button role="tab" type="button" data-sample="server.log" data-kind="logs" aria-selected="true">Server log</button>
 <button role="tab" type="button" data-sample="tests.log" data-kind="logs" aria-selected="false">Test run</button>
 <button role="tab" type="button" data-sample="issues.json" data-kind="json" aria-selected="false">API JSON</button>
-<button role="tab" type="button" data-sample="page.html" data-kind="html" aria-selected="false">Web page</button>
+<button role="tab" type="button" data-sample="page.txt" data-kind="html" aria-selected="false">Web page</button>
 <button role="tab" type="button" data-sample="" data-kind="paste" aria-selected="false">Paste your own</button>
 </div>
 <div class="budget"><span id="budget-l">Budget</span><div class="fd-anchor" id="budget" data-value="1500"><button type="button" class="fd-select-trigger fd-select-trigger--sm" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="budget-list" aria-labelledby="budget-l budget-v"><span class="fd-select-value" id="budget-v">1,500 tokens</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button><div class="fd-pop" hidden><ul class="fd-listbox" role="listbox" id="budget-list" aria-labelledby="budget-l" tabindex="-1">${[['600','600 tokens'],['1500','1,500 tokens'],['3000','3,000 tokens']].map(([v,t],i)=>`<li class="fd-option" role="option" id="budget-o${i}" data-value="${v}" aria-selected="${v==='1500'}"><span class="fd-option-check"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="fd-option-text">${t}</span></li>`).join('')}</ul></div></div></div>
