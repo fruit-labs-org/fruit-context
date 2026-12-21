@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+collected 3 items
+
+tests/test_api.py .F.                                                     [100%]
+
+=================================== FAILURES ===================================
+Traceback (most recent call last):
+  File "/app/api/views.py", line 88, in get_user
+    user = db.query(User).filter(User.id == uid).one()
+  File "/usr/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 2870, in one
+    raise NoResultFound("No row was found when one was required")
+sqlalchemy.exc.NoResultFound: No row was found when one was required
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_get_user - sqlalchemy.exc.NoResultFound
+========================= 1 failed, 2 passed in 0.42s ==========================

@@ -1,0 +1,9 @@
+node_modules
+dist
+bench/fixtures/generated
+bench/results/*.tmp
+*.tgz
+.DS_Store
+bench/.bench.mjs
+site/dist
+.wrangler

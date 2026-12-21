@@ -1,0 +1,58 @@
+{
+  "name": "fruit-context",
+  "version": "0.1.0",
+  "description": "Give AI exactly what it needs. Nothing more. A local MCP server that trims files, logs, JSON, HTML and diffs before your coding agent reads them.",
+  "type": "module",
+  "bin": {
+    "fruit-context": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "install.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "bench": "node bench/run.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "context",
+    "tokens",
+    "claude",
+    "codex",
+    "cursor",
+    "ai",
+    "compression",
+    "fruit-labs"
+  ],
+  "author": "Fruit Labs",
+  "license": "MIT",
+  "homepage": "https://context.fruitlabs.online",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fruit-labs-org/fruit-context.git"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/node": "^26.6.12",
+    "css-select": "^7.0.0",
+    "domutils": "^4.1.2",
+    "esbuild": "^0.28.2",
+    "htmlparser2": "^12.0.0",
+    "ignore": "^7.0.18",
+    "js-tiktoken": "^1.0.21",
+    "tree-sitter-wasms": "^0.1.13",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "web-tree-sitter": "^0.25.10",
+    "zod": "^4.6.7"
+  }
+}
