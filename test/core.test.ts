@@ -48,6 +48,29 @@ describe('logs', () => {
     expect(out).toContain('TypeError: Cannot read properties of undefined');
     expect(out).toContain('done in 3.2s');
   });
+  it('does not count passing tests as errors when their name says fail', () => {
+    const s = analyzeLog(' ✓ fail.test.ts > adds 1ms\n ✓ error handler > retries 2ms\n ✗ math > subtracts\n ✓ sums.test.ts (3 tests | 1 failed)');
+    expect(s.groups.map((g) => g.severity)).toEqual(['info', 'info', 'error', 'error']);
+  });
+  it('still lists real failures on lines that start with a tick', () => {
+    for (const l of ['✓ 3 tests failed', '✓ 1,000 failed', '✓ Tests run: 5, Failures: 2', '✓ saved. TypeError: x is undefined', '✓ 12 passed ✗ 1 failed', '✔ 2 test suites failed', '✓ a.test.ts (3 tests | 1 timed out)', 'RangeError: Invalid array length'])
+      expect([l, analyzeLog(l).groups[0].severity]).toEqual([l, 'error']);
+    for (const l of ['✓ shows an error page', '√ rejects failed logins', '✓ api (3 tests | 0 failed)', 'found 0 errors', 'port 3000 error-handler ready'])
+      expect([l, analyzeLog(l).groups[0].severity]).toEqual([l, 'info']);
+  });
+  it('lists a failing summary even after the same summary with zero failures', () => {
+    const out = compressLogs('a.test.ts: 0 failed\n'.repeat(400) + 'a.test.ts: 3 failed\n' + 'a.test.ts: 0 failed\n'.repeat(400) + 'Tests run: 9, Failures: 2, Errors: 0', { maxTokens: 400 });
+    expect(out).toContain('2 errors');
+    expect(out).toMatch(/ERRORS[^]*a\.test\.ts: 3 failed[^]*Failures: 2, Errors: 0[^]*OTHER LINES/);
+  });
+  it('says how many errors there are when they do not fit, in text and in JSON', () => {
+    const w = (i: number) => String.fromCharCode(97 + (i % 26), 97 + Math.floor(i / 26));
+    const text = Array.from({ length: 200 }, (_, i) => `ERROR module ${w(i)}x broke while loading its settings`).join('\n');
+    expect(compressLogs(text, { maxTokens: 300 })).toContain('(200 errors, 0 warnings)');
+    const j = JSON.parse(compressLogs(text, { maxTokens: 300, format: 'json' }));
+    expect(j.errorCount).toBe(200);
+    expect(j.errors.length).toBeLessThan(200);
+  });
   it('strips ANSI and progress redraws', () => {
     const out = compressLogs('\x1b[31mERROR red\x1b[0m\nprogress 10%\rprogress 100%\n', { maxTokens: 200 });
     expect(out).toContain('ERROR red');

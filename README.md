@@ -46,11 +46,11 @@ Restart your AI apps afterwards.
 | `read_original` | The exact original text behind any shortened result, by line range. |
 | `estimate_tokens`, `get_context_stats` | Token counts and savings. |
 
-Every shortened result names a ref, like `read_original("fc_3f9a1c2b7d4e")`. Originals are kept for 7 days in `~/.fruit-context/originals`. When the same result would be sent twice in one session, the agent gets a one-line "unchanged" instead.
+A shortened file, log, JSON or page names a ref, like `read_original("fc_3f9a1c2b7d4e")`. Originals are kept for 7 days in `~/.fruit-context/originals`. When the same result would be sent twice in one session, the agent gets a one-line "unchanged" instead.
 
 ## Measured savings
 
-From `npm run bench` on real files: see [bench/RESULTS.md](bench/RESULTS.md). Results depend on your task. Fruit Context never drops error lines, and the original is always available.
+From `npm run bench` on real files: see [bench/RESULTS.md](bench/RESULTS.md). Results depend on your task. Errors come first, and when a log has more distinct errors than fit the budget, the answer says how many there are. The original stays available.
 
 ## Use it without MCP
 
@@ -80,6 +80,7 @@ For Claude Code there is also an optional hook, `init --hooks`. It folds big, re
 ```
 npx -y fruit-context@latest update     # your AI apps start the newest version next time
 npx -y fruit-context uninstall         # removes it from every app (backups in ~/.fruit-context/backups)
+                                       # add --rules --hooks if you installed those
 ```
 
 ## Settings

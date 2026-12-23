@@ -63,8 +63,18 @@ export function template(line: string): string {
     .trim();
 }
 
+// a passing test is not an error, even when its name says "fail"...
+const PASSED = /^\s*[✓✔√]\s/;
+// ...unless the same line reports a real failure: "2 failed", "3 tests failed", "Failures: 2", "Error: ...", a cross
+const HAS_FAILURES =
+  /\b[1-9][\d,]* (?:(?:tests?|test suites?|suites?|files?|checks?|specs?|tasks?|jobs?|unhandled|uncaught) )?(?:failed|failures?|failing|timed out|errors?(?![ _-]?(?:handler|page|boundary)))\b|\b(?:errors?|failed|failures?)\s*[:=]\s*[1-9]/i;
+const NAMED_ERROR = /[✗✖❌]|\b(?:\w*Error|\w*Exception|ERROR|FATAL|FAILED): /;
+
 function severityOf(text: string): Severity {
-  if (ERR.test(text) && !NOT_ERR.test(text)) return 'error';
+  const counted = HAS_FAILURES.test(text);
+  if (!text.includes('\n') && PASSED.test(text) && !counted && !NAMED_ERROR.test(text)) return 'info';
+  // "Failures: 2, Errors: 0" is a failure although it also says zero
+  if (counted || ((ERR.test(text) || NAMED_ERROR.test(text)) && !NOT_ERR.test(text))) return 'error';
   if (WARN.test(text)) return 'warn';
   return 'info';
 }
@@ -126,10 +136,12 @@ export function analyzeLog(text: string, opts: LogOptions = {}): LogSummary {
   const groups = new Map<string, LogGroup>();
   for (const e of entries) {
     const firstFrame = e.cont.find((c) => FRAME.test(c)) ?? '';
-    const key = template(e.message === e.header.trim() ? e.header : e.message) + '|' + template(firstFrame);
+    const all = [e.header, ...e.cont].join('\n');
+    const severity = e.cont.length ? severityOf(all.split('\n').slice(0, 3).join('\n') + '\n' + e.message) : severityOf(e.header);
+    // severity is part of the key: "0 failed" and "3 failed" share a template but are not repeats
+    const key = severity + '|' + template(e.message === e.header.trim() ? e.header : e.message) + '|' + template(firstFrame);
     let g = groups.get(key);
     if (!g) {
-      const all = [e.header, ...e.cont].join('\n');
       const locs = new Set<string>();
       for (const l of [e.header, ...e.cont]) {
         const m = LOC.exec(l);
@@ -137,7 +149,7 @@ export function analyzeLog(text: string, opts: LogOptions = {}): LogSummary {
         if (locs.size >= 3) break;
       }
       g = {
-        severity: severityOf(all.split('\n').slice(0, 3).join(' ') + ' ' + e.message),
+        severity,
         count: 0,
         firstLine: e.line,
         lastLine: e.line,
@@ -214,6 +226,8 @@ export function compressLogs(text: string, opts: LogOptions = {}): string {
       totalLines: sum.totalLines,
       distinctEntries: sum.groups.length,
       ref: opts.ref,
+      errorCount: errors.length, // the lists below may be cut to fit the budget
+      warningCount: warns.length,
       errors: errors.map((g) => ({ message: g.message, occurrences: g.count, firstLine: g.firstLine, lastLine: g.lastLine, at: g.locations[0], frames: g.frames.filter((f) => !isLibFrame(f)).slice(0, 4).map((f) => f.trim()) })),
       warnings: warns.map((g) => ({ message: g.message, occurrences: g.count, firstLine: g.firstLine })),
       focus: sum.focusHits.length ? sum.focusHits : undefined,

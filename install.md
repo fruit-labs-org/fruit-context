@@ -29,7 +29,7 @@ Fruit Context is a local MCP server. It shortens files, logs, JSON, HTML and dif
    ```
    ---
    name: fruit-context
-   description: Fruit Context MCP is installed: use read_smart, run_command and search_code to save context
+   description: Fruit Context MCP is installed, use read_smart, run_command and search_code to save context
    metadata:
      type: reference
      verified: <today>
@@ -49,7 +49,7 @@ Fruit Context is a local MCP server. It shortens files, logs, JSON, HTML and dif
    - how to try it: ask the agent "use fruit-context to run the tests and tell me what failed"
    - how to see savings: ask "show my fruit-context stats"
    - how to update: `npx -y fruit-context@latest update`
-   - how to remove it: `npx -y fruit-context uninstall`
+   - how to remove it: `npx -y fruit-context uninstall` (add `--rules` if you added the usage rule)
 
 ## Troubleshooting
 - `npx` not found: Node.js is missing, see step 2. After installing, open a new terminal.

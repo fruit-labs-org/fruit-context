@@ -44,7 +44,7 @@ describe('mcp server', () => {
     expect((await call('extract_function', { path: 'app.ts', name: 'f3', fresh: true })).text).toContain('return x + 3');
   });
   it('run_command keeps the exit code and folds output', async () => {
-    const r = await call('run_command', { command: `node -e "for(let i=0;i<3000;i++)console.log('ERROR conn refused '+i);process.exit(3)"` });
+    const r = await call('run_command', { command: `node -e "for(let i=0;i<3000;i++)console.log('ERROR conn refused '+i);process.exitCode=3"` });
     expect(r.text).toContain('exit 3');
     expect(r.text).toContain('×3000');
   });

@@ -6,15 +6,16 @@
 .g-raw { right: 0; top: 40px; width: 400px; max-width: 88%; transform: rotate(2deg); }
 .g-fold { left: -20px; bottom: 40px; width: 440px; max-width: 95%; }
 .tok { font-family: var(--mono); font-weight: 700 !important; padding: 2px 8px; border-radius: 999px; font-size: 12px !important; }
-.tok.bad { background: var(--fd-danger-tint); color: var(--fd-danger-ink) !important; }
+.tok { white-space: nowrap; }
+.tok.bad { background: var(--fd-danger-tint); color: color-mix(in srgb, var(--fd-danger-ink) 80%, var(--fd-label)) !important; }
 .tok.good { background: var(--fd-success-tint); color: var(--fd-success-ink) !important; }
 .raw-wall { height: 168px; overflow: hidden; border-radius: 12px; background: var(--fd-fill); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
 .raw-scroll { font: 11px/16px var(--mono); padding: 8px 12px; animation: rawscroll 9s linear infinite; }
 .raw-scroll span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.r-err { color: var(--fd-danger-ink); } .r-info { color: var(--fd-label-3); }
+.r-err { color: var(--fd-danger-ink); } .r-info { color: var(--fd-label-2); }
 @keyframes rawscroll { to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .raw-scroll { animation: none; } }
-.fold-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fold-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .fold-list li { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--fd-fill); font-size: 14px; font-weight: 500; }
 .fold-list b { font-family: var(--mono); color: var(--fd-accent-ink); min-width: 52px; }
 .fold-list span { margin-left: auto; font: 12px var(--mono); color: var(--fd-label-2); white-space: nowrap; }
@@ -87,11 +88,14 @@ ul.features { list-style: none; padding: 0; margin: 0; }
 .cta .btn-plain { color: #fff; }
 
 @media (max-width: 1000px) { .demo-panes, .install-grid, .numbers, .pair { grid-template-columns: minmax(0, 1fr); } .pane textarea, .pane pre { height: 320px; } }
-@media (max-width: 860px) { .g-raw { transform: none; } }
+@media (max-width: 860px) { .g-raw { transform: none; } .g-raw, .g-fold { inset: auto; } }
+/* Phones: full-width cards, and the file name goes under its error */
+@media (max-width: 480px) { .glass.g-raw, .glass.g-fold { width: 100%; max-width: none; } .fold-list li:not(.last) { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 2px 8px; } .fold-list li:not(.last) span { grid-column: 2; margin-left: 0; white-space: normal; overflow-wrap: anywhere; } .glass .ui-title { align-items: flex-start; } }
 .bars-wrap { min-width: 0; }
-.legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.legend { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
-.lg-g { background: var(--fd-success); } .lg-r { background: var(--fd-danger-tint); margin-left: 10px; }
+.lg-g { background: var(--fd-success); } .lg-r { background: var(--fd-danger-tint); }
 /* Sample tabs: always one row; equal widths when it fits, sideways scroll on very small screens */
 .demo .seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
 .demo .seg::-webkit-scrollbar { display: none; }
@@ -101,3 +105,12 @@ ul.features { list-style: none; padding: 0; margin: 0; }
 .demo .seg button span { display: inline; min-height: 0; padding: 0; border-radius: 0; background: none; font: inherit; }
 .demo .seg .t-short { display: none; }
 @media (max-width: 480px) { .demo .seg .t-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .demo .seg .t-short { display: inline; } .demo .seg button { padding: 7px 8px; } }
+
+/* Changelog and 404 */
+.page-top { padding-top: 56px; }
+.page-top h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -.045em; font-weight: 800; margin: 0 0 14px; }
+.log { display: grid; gap: 16px; max-width: 860px; }
+.log h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.log ul { margin: 12px 0 0; padding-left: 1.2em; }
+.log li { margin: 6px 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .meter i, .fd-pop, .faq summary::after { transition: none; animation: none; } }
