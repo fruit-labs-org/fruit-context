@@ -1,6 +1,6 @@
 {
   "name": "fruit-context",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Give AI exactly what it needs. Nothing more. A local MCP server that trims files, logs, JSON, HTML and diffs before your coding agent reads them.",
   "type": "module",
   "bin": {

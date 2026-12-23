@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-23)
 - Passing tests whose name contains a word like "fail" or "error" are no longer listed as errors in a folded test run.
 - A line like "3 failed" is now listed as an error even when the same line with "0 failed" came earlier, and "Failures: 2, Errors: 0" counts as an error.
 - `compress_logs` with `format: "json"` now says how many errors and warnings there are, also when the list is cut to fit.
