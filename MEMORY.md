@@ -1,5 +1,5 @@
 # Project memory
-_Last updated: 2026-12-21 by Claude (Opus 5.5)_
+_Last updated: 2026-12-23 by Claude_
 
 ## Current goal
 Fruit Context v0.1.0: local MCP server + CLI on npm (`fruit-context`), static site at context.fruitlabs.online, then a launch video. Plan: ~/.claude/plans/b41a3d00-1e3e-4584-8cdd-7eb545f3013b-drafts/plan-for-review.md
@@ -22,6 +22,7 @@ Fruit Context v0.1.0: local MCP server + CLI on npm (`fruit-context`), static si
 - 2026-12-21: Public bench results use anonymous file labels (no private project names); fixtures scrubbed of home paths.
 
 ## Log
+- 2026-12-23: Website fix pass (demo, phone layout, corrected claims). src/core/logs.ts fixes need npm 0.1.1; the site demo already uses them. Added `/changelog/` and `/changelog.json`, both built from CHANGELOG.md. Commit cf2a6e0, pushed and deployed (Worker version ce8e1941), checked live.
 - 2026-12-21: Engine, server (13-14 tools), CLI, init/doctor/update/uninstall for 12 clients written. 62 tests pass. Tarball 3.3 MB.
 - 2026-12-21: Tested from the packed tarball: macOS; Windows 11 (doctor, raw client-style launch via cmd /c npx, init/uninstall in a fake profile); Linux node:20 and node:24-slim (no git) containers.
 - 2026-12-21: Bench (bench/RESULTS.md): 19 real cases, median −93%, all facts kept.
